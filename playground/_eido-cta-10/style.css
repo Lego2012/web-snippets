@@ -1,0 +1,427 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  background-color: #f4f4f9;
+  color: #222;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ############################################################## */
+
+  @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400&display=swap");
+
+  /* === Shared Components === */
+  .ob-button {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    block-size: 40px;
+    padding-block: 8px;
+    padding-inline: 24px;
+    border: 0;
+    border-radius: 6px;
+    font-family: "Poppins", system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s ease;
+
+    &:hover {
+      translate: 1px -1px;
+    }
+  }
+
+  .ob-button--primary {
+    background-color: #ff3366;
+    color: #fff7f5;
+
+    &:hover {
+      background-color: #ff8aa7;
+    }
+  }
+
+  .ob-button__icon {
+    --size: 20px;
+    inline-size: var(--size);
+    block-size: var(--size);
+    color: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* === BW-10 Showcase === */
+  .bw-10 {
+    overflow: hidden;
+    padding-block: 96px;
+    background-color: #faf9fa;
+    font-family: "Roboto", system-ui, sans-serif;
+
+    @media (width >= 768px) {
+      & {
+        padding-block: 144px;
+      }
+    }
+  }
+
+  .bw-10__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bw-10__block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    inline-size: 100%;
+    max-inline-size: 610px;
+  }
+
+  .bw-10__block-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    inline-size: 100%;
+
+    @media (width >= 479px) {
+      & {
+        gap: 96px;
+      }
+    }
+  }
+
+  .bw-10__stack {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    padding-block: 24px;
+
+    &.is-visible .bw-10__media--back {
+      transform: rotate(-15deg) translate(-80px, 12px);
+
+      @media (width >= 479px) {
+        & {
+          transform: rotate(-15deg) translate(-135px, 17px);
+        }
+      }
+    }
+
+    &.is-visible .bw-10__media--front {
+      transform: rotate(15deg) translate(68px, 12px);
+
+      @media (width >= 479px) {
+        & {
+          transform: rotate(15deg) translate(100px, 15px);
+        }
+      }
+    }
+  }
+
+  .bw-10__media {
+    margin-block: 0;
+    margin-inline: 0;
+    inline-size: 164px;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 9px solid #ffffff;
+    border-radius: 18px;
+    background-color: color-mix(in oklch, #1f1f1f 6%, transparent);
+    box-shadow: 0 9px 18px color-mix(in oklch, #171717 15%, transparent);
+    transform: rotate(0deg) translate(0, 0);
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+    @media (width >= 479px) {
+      & {
+        inline-size: 220px;
+      }
+    }
+  }
+
+  .bw-10__media--center {
+    position: relative;
+    z-index: 2;
+  }
+
+  .bw-10__media--back {
+    position: absolute;
+    z-index: 1;
+  }
+
+  .bw-10__media--front {
+    position: absolute;
+    z-index: 3;
+  }
+
+  .bw-10__image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .bw-10__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .bw-10__title {
+    margin-block: 0;
+    color: #1f1f1f;
+    font-family: "Poppins", system-ui, sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 36px;
+    text-align: center;
+
+    @media (width >= 479px) {
+      & {
+        font-size: 36px;
+        line-height: 40px;
+      }
+    }
+  }
+
+  .bw-10__text {
+    margin-block: 0;
+    color: color-mix(in oklch, #1f1f1f 60%, transparent);
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+
+    @media (width >= 479px) {
+      & {
+        font-size: 18px;
+        line-height: 28px;
+      }
+    }
+  }
+
+  .bw-10__buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 32px;
+    inline-size: 100%;
+  }
+
+  /* Showcase override after shared .ob-button block */
+  .bw-10__button {
+    inline-size: 100%;
+    background-color: #fd6d3b;
+    color: #fff7f5;
+
+    &:hover {
+      background-color: #972702;
+    }
+
+    @media (width >= 479px) {
+      & {
+        inline-size: auto;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ob-button,
+    .bw-10__media {
+      transition: none;
+    }
+
+    .ob-button:hover {
+      translate: none;
+    }
+  }
+
+  /* Reusable Neutral Section Skeleton */
+  .bw-10__skeleton {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: 92vh;
+    padding-block: 32px;
+    padding-inline: 20px;
+    background-color: #fafafa;
+    color: color-mix(in oklch, #1f1f1f 40%, transparent);
+    border-block-end: 1px solid #e8e6ea;
+    font-family: "Roboto", system-ui, sans-serif;
+
+    @media (width >= 768px) {
+      & {
+        padding-block: 40px;
+        padding-inline: 40px;
+      }
+    }
+  }
+
+  .bw-10__skeleton--bottom {
+    min-block-size: 72vh;
+    border-block-start: 1px solid #e8e6ea;
+    border-block-end: none;
+  }
+
+  .bw-10__skeleton-inner {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    flex: 1 0 auto;
+    inline-size: 100%;
+    max-inline-size: 1366px;
+  }
+
+  .bw-10__skeleton-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .bw-10__skeleton-pill {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 6px;
+    padding-inline: 12px;
+    border-radius: 9999px;
+    border: 1px solid #d6d3da;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .bw-10__skeleton-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bw-10__skeleton-bar {
+    display: block;
+    block-size: 28px;
+    border-radius: 6px;
+    background-color: color-mix(in oklch, #1f1f1f 8%, transparent);
+
+    @media (width >= 768px) {
+      & {
+        block-size: 40px;
+      }
+    }
+  }
+
+  .bw-10__skeleton-bar--wide {
+    inline-size: 82%;
+    max-inline-size: 720px;
+  }
+
+  .bw-10__skeleton-bar--mid {
+    inline-size: 56%;
+    max-inline-size: 460px;
+  }
+
+  .bw-10__skeleton-frame {
+    inline-size: 100%;
+    block-size: 180px;
+    border-radius: 8px;
+    background-color: color-mix(in oklch, #1f1f1f 5%, transparent);
+
+    @media (width >= 768px) {
+      & {
+        block-size: 240px;
+      }
+    }
+  }
+
+  .bw-10__skeleton-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.02em;
+    color: color-mix(in oklch, #1f1f1f 60%, transparent);
+  }
+
+  .bw-10__skeleton-cue-icon {
+    inline-size: 16px;
+    block-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .bw-10__skeleton-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    flex: 1 0 auto;
+    align-content: start;
+
+    @media (width >= 768px) {
+      & {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  }
+
+  .bw-10__skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bw-10__skeleton-thumb {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    background-color: color-mix(in oklch, #1f1f1f 5%, transparent);
+  }
+
+  .bw-10__skeleton-line {
+    display: block;
+    inline-size: 80%;
+    block-size: 12px;
+    border-radius: 4px;
+    background-color: color-mix(in oklch, #1f1f1f 8%, transparent);
+  }
+
+  .bw-10__skeleton-line--short {
+    inline-size: 140px;
+  }
